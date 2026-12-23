@@ -208,7 +208,7 @@ class Qwen25VLEngine:
             if fb not in candidates:
                 candidates.append(fb)
 
-        last_err = None
+        errors: list[str] = []
         for model_name in candidates:
             payload = json.dumps(
                 {
@@ -216,6 +216,7 @@ class Qwen25VLEngine:
                     "messages": messages,
                     "max_tokens": max_tokens,
                     "temperature": 0.0,
+                    "stream": False,
                 }
             ).encode("utf-8")
             req = urllib.request.Request(
@@ -231,20 +232,20 @@ class Qwen25VLEngine:
                 with urllib.request.urlopen(req, timeout=60) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 self.api_model = model_name
-                return data["choices"][0]["message"]["content"].strip()
+                msg = data["choices"][0]["message"]
+                return (msg.get("content") or msg.get("reasoning_content") or "").strip()
             except urllib.error.HTTPError as e:
                 body = ""
                 try:
                     body = e.read().decode("utf-8", errors="ignore")[:300]
                 except Exception:
                     pass
-                last_err = RuntimeError(f"API HTTP {e.code} ({model_name}): {body or e.reason}")
-                # 401/403 account permission errors won't be fixed by switching models unless model-specific
+                errors.append(f"[{model_name}] HTTP {e.code}: {body or e.reason}")
                 if e.code == 401:
-                    raise last_err
+                    break
             except Exception as e:
-                last_err = e
-        raise last_err
+                errors.append(f"[{model_name}] {type(e).__name__}: {e}")
+        raise RuntimeError(" | ".join(errors))
 
     def _generate_text(
         self,
