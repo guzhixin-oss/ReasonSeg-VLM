@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+_sam2_src_pkg/
+outputs/
+data/
+.cache/
+.venv/
+venv/
+*.pt
+*.pth
+*.bin
+*.safetensors
+reasonseg_vlm_outputs.zip
+魔搭上传文件/

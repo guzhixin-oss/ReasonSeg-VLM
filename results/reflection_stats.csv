@@ -1,0 +1,2 @@
+total_samples,trigger_rate_pct,avg_rounds,c2c_count,w2c_count,c2w_count,w2w_count,correction_rate_all_pct,harm_rate_all_pct,correction_rate_triggered_pct,harm_rate_triggered_pct,net_giou_gain_pct,total_rollbacks
+180,57.22,0.572,144,1,5,30,0.56,2.78,0.97,2.91,-1.59,93

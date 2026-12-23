@@ -1,0 +1,44 @@
+# ReasonSeg-VLM v2 Configuration
+project:
+  name: ReasonSeg-VLM
+  version: "2.0"
+  seed: 42
+
+models:
+  vlm_modelscope_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+  vlm_hf_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+  sam2_modelscope_id: "facebook/sam2.1-hiera-small"
+  sam2_cfg: "configs/sam2.1/sam2.1_hiera_s.yaml"
+  max_pixels: 512000          # ~715x715 cap keeps T4 FP16 fast & VRAM safe
+  min_pixels: 200704          # ~448x448 floor preserves fine spatial cues
+  verifier_lora_dir: "weights/verifier_lora"
+
+verifier:
+  w_vlm: 0.65                 # calibrated P(Yes) probability weight
+  w_sam_iou: 0.20             # SAM 2.1 predicted IoU score weight
+  w_box_align: 0.15           # IoU(bbox(mask), vlm_bbox) geometric consistency
+  gate_threshold: 0.72        # S >= tau -> accept directly; else trigger reflection
+  tau_sweep: [0.50, 0.60, 0.68, 0.72, 0.78, 0.85, 0.92, 1.01]
+
+reflection:
+  max_rounds: 2
+  allow_rollback: true        # rollback if refined verifier score drops
+  min_score_gain: 0.005       # accept refinement if S_new >= S_old - 0.005 (or improved)
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  epochs: 2
+  batch_size: 2
+  grad_accum: 8
+  lr: 1.5e-4
+  train_pairs: 1200           # synthesized positive + hard-negative mask overlays from RefCOCO train
+  val_pairs: 200
+
+evaluation:
+  datasets: ["refcoco", "refcoco_plus", "refcocog", "reasonseg"]
+  samples_per_dataset: 300
+  dev_tune_samples: 60        # disjoint dev slice for verifier weight / tau calibration
+  quick_test_samples: 20

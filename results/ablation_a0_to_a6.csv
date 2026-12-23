@@ -1,0 +1,29 @@
+dataset,mode,prefix,cIoU,gIoU,Pr@0.5,Pr@0.7,Pr@0.9,BoxAcc@0.5
+refcoco,A0: Direct Box+SAM,a0,63.01,72.35,81.67,73.33,30.0,83.33
+refcoco,A1: Decoupled Reason,a1,58.57,72.35,80.0,73.33,28.33,83.33
+refcoco,A2: +Distractor Neg,a2,63.01,72.35,81.67,73.33,30.0,83.33
+refcoco,A3: +Gated Rerank,a3,63.01,72.35,81.67,73.33,30.0,83.33
+refcoco,A4: +Reflect+Rollback,a4,61.72,70.82,80.0,71.67,30.0,81.67
+refcoco,A5: +Gated (Base),a5,61.72,70.82,80.0,71.67,30.0,81.67
+refcoco,A6: +Verifier LoRA,a6,63.01,72.35,81.67,73.33,30.0,83.33
+refcoco_plus,A0: Direct Box+SAM,a0,71.17,73.62,81.67,78.33,33.33,81.67
+refcoco_plus,A1: Decoupled Reason,a1,67.98,71.4,80.0,75.0,31.67,80.0
+refcoco_plus,A2: +Distractor Neg,a2,71.2,73.6,81.67,78.33,33.33,81.67
+refcoco_plus,A3: +Gated Rerank,a3,72.48,74.67,83.33,80.0,33.33,83.33
+refcoco_plus,A4: +Reflect+Rollback,a4,70.05,71.77,80.0,76.67,33.33,80.0
+refcoco_plus,A5: +Gated (Base),a5,70.05,71.77,80.0,76.67,33.33,80.0
+refcoco_plus,A6: +Verifier LoRA,a6,72.06,73.62,81.67,78.33,33.33,81.67
+refcocog,A0: Direct Box+SAM,a0,68.74,71.25,83.33,76.67,25.0,83.33
+refcocog,A1: Decoupled Reason,a1,64.17,69.81,81.67,76.67,25.0,81.67
+refcocog,A2: +Distractor Neg,a2,68.74,71.25,83.33,76.67,25.0,83.33
+refcocog,A3: +Gated Rerank,a3,68.74,71.25,83.33,76.67,25.0,83.33
+refcocog,A4: +Reflect+Rollback,a4,58.68,64.94,75.0,71.67,23.33,75.0
+refcocog,A5: +Gated (Base),a5,58.68,64.94,75.0,71.67,23.33,75.0
+refcocog,A6: +Verifier LoRA,a6,57.32,67.52,78.33,73.33,25.0,78.33
+ALL_MEAN,A0: Direct Box+SAM,a0,67.3,72.41,82.22,76.11,29.44,82.78
+ALL_MEAN,A1: Decoupled Reason,a1,63.12,71.19,80.56,75.0,28.33,81.67
+ALL_MEAN,A2: +Distractor Neg,a2,67.31,72.4,82.22,76.11,29.44,82.78
+ALL_MEAN,A3: +Gated Rerank,a3,67.7,72.76,82.78,76.67,29.44,83.33
+ALL_MEAN,A4: +Reflect+Rollback,a4,63.3,69.17,78.33,73.33,28.89,78.89
+ALL_MEAN,A5: +Gated (Base),a5,63.3,69.17,78.33,73.33,28.89,78.89
+ALL_MEAN,A6: +Verifier LoRA,a6,63.82,71.16,80.56,75.0,29.44,81.11

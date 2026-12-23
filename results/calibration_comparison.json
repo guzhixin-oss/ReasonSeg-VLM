@@ -1,0 +1,175 @@
+{
+  "json_valid_rate_pct": 98.89,
+  "base_verifier": {
+    "ece": 0.0772,
+    "auroc": 0.6075,
+    "edges": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "bin_confs": [
+      null,
+      null,
+      null,
+      0.4911,
+      0.5581,
+      0.6991,
+      0.8124,
+      0.8999
+    ],
+    "bin_accs": [
+      null,
+      null,
+      null,
+      1.0,
+      0.75,
+      0.806,
+      0.8026,
+      1.0
+    ],
+    "bin_counts": [
+      0,
+      0,
+      0,
+      2,
+      16,
+      67,
+      76,
+      19
+    ]
+  },
+  "lora_verifier": {
+    "ece": 0.1346,
+    "auroc": 0.6795,
+    "edges": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "bin_confs": [
+      null,
+      null,
+      null,
+      0.4686,
+      null,
+      0.6817,
+      0.8234,
+      0.968
+    ],
+    "bin_accs": [
+      null,
+      null,
+      null,
+      0.5714,
+      null,
+      1.0,
+      0.5714,
+      0.8405
+    ],
+    "bin_counts": [
+      0,
+      0,
+      0,
+      7,
+      0,
+      3,
+      7,
+      163
+    ]
+  },
+  "reflection_stats": {
+    "total_samples": 180,
+    "trigger_rate_pct": 57.22,
+    "avg_rounds": 0.572,
+    "c2c_count": 144,
+    "w2c_count": 1,
+    "c2w_count": 5,
+    "w2w_count": 30,
+    "correction_rate_all_pct": 0.56,
+    "harm_rate_all_pct": 2.78,
+    "correction_rate_triggered_pct": 0.97,
+    "harm_rate_triggered_pct": 2.91,
+    "net_giou_gain_pct": -1.59,
+    "total_rollbacks": 93
+  },
+  "lora_training_history": {
+    "base_cal": {
+      "ece": 0.2825,
+      "auroc": 0.4742,
+      "edges": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "bin_confs": [
+        null,
+        0.1796,
+        0.3457,
+        0.4631,
+        0.5875,
+        0.6992,
+        0.811,
+        0.8996
+      ],
+      "bin_accs": [
+        null,
+        1.0,
+        0.5,
+        0.5714,
+        0.4,
+        0.5385,
+        0.4808,
+        0.5
+      ],
+      "bin_counts": [
+        0,
+        1,
+        2,
+        7,
+        10,
+        26,
+        52,
+        22
+      ]
+    },
+    "best_auroc": 0.4742,
+    "history": [
+      {
+        "epoch": 0,
+        "auroc": 0.4742,
+        "ece": 0.2825
+      },
+      {
+        "epoch": 1,
+        "loss": NaN,
+        "auroc": 0.0,
+        "ece": 0.0
+      },
+      {
+        "epoch": 2,
+        "loss": NaN,
+        "auroc": 0.0,
+        "ece": 0.0
+      }
+    ]
+  }
+}
