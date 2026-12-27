@@ -7,7 +7,9 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.3%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Qwen2.5-VL](https://img.shields.io/badge/VLM-Qwen2.5--VL--3B-624AFF?style=for-the-badge)](https://modelscope.cn/models/Qwen/Qwen2.5-VL-3B-Instruct)
 [![SAM 2.1](https://img.shields.io/badge/Segmentation-SAM%202.1-0EA5E9?style=for-the-badge)](https://github.com/facebookresearch/sam2)
-[![ModelScope](https://img.shields.io/badge/Deploy-ModelScope%20Studio-22C55E?style=for-the-badge)](https://www.modelscope.cn/studios/seven5555/ReasonSeg-VLM)
+[![ModelScope](https://img.shields.io/badge/Live%20Demo-ModelScope%20Studio-22C55E?style=for-the-badge)](https://www.modelscope.cn/studios/seven5555/ReasonSeg-VLM)
+
+**[🚀 在线体验网站 (ModelScope Studio · 国内免翻墙)](https://www.modelscope.cn/studios/seven5555/ReasonSeg-VLM)** · **[📊 完整 A0–A6 消融数据](results/ablation_a0_to_a6.csv)** · **[📓 Kaggle 复现 Notebook](notebooks/reasonseg_vlm_kaggle.ipynb)**
 
 </div>
 
@@ -92,8 +94,9 @@ ReasonSeg-VLM/
 
 ---
 
-## 🚀 快速运行与魔搭部署
+## 🚀 在线演示与魔搭部署
 
-- **魔搭创空间（ModelScope Studio）**：上传本仓库核心文件（不含 141 MB 大权重或使用 Git LFS），选择 Gradio SDK 启动 `app.py`：
-  - **免费 CPU (`2vCPU / 8G`) 空间**：Tab 2 直接展示完整实验表格与 6 张 300 DPI 图表；Tab 1 填入免费 `MODELSCOPE_API_TOKEN` 即可走魔搭 API-Inference + 本地 `SAM 2.1` 实时运行推理分割；
-  - **GPU 空间**：开箱直连拉取 `Qwen/Qwen2.5-VL-3B-Instruct` 与 `SAM 2.1 Hiera-Small` 本地推理。
+- **在线体验地址（国内直连，免翻墙）**：**[https://www.modelscope.cn/studios/seven5555/ReasonSeg-VLM](https://www.modelscope.cn/studios/seven5555/ReasonSeg-VLM)**
+- **魔搭创空间（ModelScope Studio）双模运行说明**：
+  - **免费 CPU (`2vCPU / 8G`) 空间**：Tab 2 零配置直接展示完整实验表格与 6 张 300 DPI 高清论文图；Tab 1 结合 `MODELSCOPE_API_TOKEN` 环境变量自动调用魔搭 API-Inference（默认 `Qwen/Qwen3.8-Flash-Next`，支持自动回退 `Qwen/Qwen3.8-27B`）+ 本地免编译 `SAM 2.1`（`sam2_src.zip`）实现交互式推理分割；
+  - **GPU 空间**：开箱直连拉取 `Qwen/Qwen2.5-VL-3B-Instruct` 与 `SAM 2.1 Hiera-Small` 本地推理，并支持挂载 `weights/verifier_lora/` 实现 Verifier LoRA 热切换。
